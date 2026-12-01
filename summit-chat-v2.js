@@ -9,14 +9,14 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
       fallback:"I don’t want to guess on that one — that’s a question for Joe directly.\nI’ll pass it to him. Can I get your name first?",
       askPhone:function(n){return 'Thanks, '+n+'. What’s the best phone number for Joe to reach you?';},
       askNeed:'Got it. In one sentence, what do you need help with? (e.g. warehouse size, city, install / removal / rack purchase)',
-      done:'Perfect — I’ve got everything. Tap below to send it to Joe, or call him directly. He’ll follow up as soon as he can.'},
+      done:'Perfect — I’ve got everything. Tap below to chat live with Joe now, or email or call him directly.'},
     zh:{title:'Summit 助手',sub:'通常秒回 · AI 先答，答不上来转 Joe',placeholder:'输入你的问题…',modeAI:'状态：AI 回答中',modeHuman:'状态：正在转 Joe',
       greet:"你好，我是 Summit 助手 👋\n货架安装、新/二手货架、拆除回收、布局与许可证、服务区域这些我都能答。\n\n需要准确报价的话我会转给 Joe — 直接问我，或点下面的话题。",
       quick:['💰 价格 / 报价','📍 服务区域','📦 二手货架','📐 许可证','👤 找 Joe 真人'],
       fallback:"这个问题我不想乱猜，最好让 Joe 本人来答。\n我帮你转给他 — 先告诉我你的名字可以吗？",
       askPhone:function(n){return '谢谢，'+n+'。留一个 Joe 能联系到你的电话？';},
       askNeed:'好的。一句话说一下你的需求就行（比如仓库多大、在哪个城市、要安装 / 拆除 / 买货架）',
-      done:'信息齐了。点下面按钮就能发给 Joe，也可以直接打他电话，他会尽快跟进。'}
+      done:'信息齐了。点下面就能跟 Joe 实时聊，也可以发邮件或直接打他电话。'}
   };
   function $(id){return document.getElementById(id);}
   function openChat(){$('sc-chat').classList.add('sc-open');$('sc-launcher').style.display='none';if(!$('sc-messages').children.length) startChat();}
@@ -72,6 +72,18 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     handoffStep=1; $('sc-modeLabel').textContent=T[LANG].modeHuman;
     typing(function(){ addMsg(T[LANG].fallback,'ai'); addMsg(LANG==='zh'?'已切换：接下来由 Joe 跟进 👤':'Switched: Joe will follow up from here 👤','system'); },700);
   }
+  function openLiveChat(){
+    try{
+      if(window.Tawk_API && typeof Tawk_API.showWidget==='function'){
+        if(lead.name){ try{ Tawk_API.setAttributes({name: lead.name}, function(){}); }catch(e){} }
+        Tawk_API.showWidget();
+        Tawk_API.maximize();
+        closeChat();
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
   function showLeadCard(){
     var subj=encodeURIComponent('Website chat lead — '+lead.name);
     var body=encodeURIComponent('New lead from summitpalletracking.com chat\n\nName: '+lead.name+'\nPhone: '+lead.phone+'\nNeed: '+lead.need+'\n\nPlease follow up.');
@@ -80,8 +92,10 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     '<label>'+(LANG==='zh'?'姓名':'Name')+'</label><input value="'+escapeHtml(lead.name)+'" readonly>'+
     '<label>'+(LANG==='zh'?'电话':'Phone')+'</label><input value="'+escapeHtml(lead.phone)+'" readonly>'+
     '<label>'+(LANG==='zh'?'需求':'Need')+'</label><textarea readonly>'+escapeHtml(lead.need)+'</textarea>'+
-    '<div class="sc-actions"><a class="sc-orange" href="'+mail+'">✉️ '+(LANG==='zh'?'邮件发给 Joe':'Email Joe')+'</a><a href="tel:+19517422756">📞 Call 951-742-2756</a><button type="button" id="sc-copyLead">📋 '+(LANG==='zh'?'复制信息':'Copy info')+'</button></div></div>';
+    '<div class="sc-actions"><button type="button" id="sc-liveChat" class="sc-primary">💬 '+(LANG==='zh'?'跟 Joe 实时聊':'Chat live with Joe')+'</button><a class="sc-orange" href="'+mail+'">✉️ '+(LANG==='zh'?'邮件发给 Joe':'Email Joe')+'</a><a href="tel:+19517422756">📞 Call 951-742-2756</a><button type="button" id="sc-copyLead">📋 '+(LANG==='zh'?'复制信息':'Copy info')+'</button></div></div>';
     addHTML(html);
+    var live=$('sc-liveChat');
+    if(live) live.addEventListener('click',function(){ if(!openLiveChat()){ addMsg(LANG==='zh'?'实时聊天还在加载，稍等几秒再点一次就行。':'Live chat is still loading — please tap again in a few seconds.','ai'); } });
     var b=$('sc-copyLead');
     if(b) b.addEventListener('click',function(){var txt='Name: '+lead.name+'\nPhone: '+lead.phone+'\nNeed: '+lead.need+'\n— via Summit website chat';if(navigator.clipboard) navigator.clipboard.writeText(txt);b.textContent=LANG==='zh'?'已复制 ✓':'Copied ✓';});
   }
@@ -93,3 +107,4 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
   $('sc-composer').addEventListener('submit',function(e){e.preventDefault();var v=$('sc-input').value.trim();if(!v) return;$('sc-input').value='';handleUser(v);});
   setLang(LANG);
 })();
+
