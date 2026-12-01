@@ -333,6 +333,7 @@
     .hero-stats{gap:20px;}
   }
 </style>
+<link rel="stylesheet" href="/summit-chat.css">
 </head>
 <body>
 
@@ -586,6 +587,8 @@
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad = function(){ try{ Tawk_API.hideWidget(); }catch(e){} };
+Tawk_API.onChatEnded = function(){ try{ Tawk_API.hideWidget(); }catch(e){} };
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
@@ -596,7 +599,9 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+<script src="/summit-chat-v2.js"></script>
 </body>
 </html>
+
 
 
