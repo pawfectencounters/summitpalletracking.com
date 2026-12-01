@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://summitpalletracking.com/sitemap.xml
