@@ -1,0 +1,39 @@
+#summit-chat-widget{font-family:'Barlow',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;}
+#summit-chat-widget .sc-launcher{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:10px;background:#1B2A4A;color:#fff;border:0;border-radius:999px;padding:12px 16px 12px 12px;box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer;font-weight:700;font-size:15px;font-family:inherit;}
+#summit-chat-widget .sc-launcher .sc-avatar{width:28px;height:28px;border-radius:50%;background:#fff;color:#1B2A4A;display:grid;place-items:center;font-size:14px;font-weight:800;}
+#summit-chat-widget .sc-launcher .sc-pulse{width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.25);}
+#summit-chat-widget .sc-chat{position:fixed;right:18px;bottom:18px;z-index:9999;width:min(380px,calc(100vw - 24px));height:560px;max-height:calc(100vh - 24px);background:#fff;color:#1C2027;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;border:1px solid #DDE2E8;}
+#summit-chat-widget .sc-chat.sc-open{display:flex;}
+#summit-chat-widget .sc-head{background:#1B2A4A;color:#fff;padding:14px 14px 12px;}
+#summit-chat-widget .sc-head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+#summit-chat-widget .sc-title{display:flex;gap:10px;align-items:center;}
+#summit-chat-widget .sc-avatar-lg{width:40px;height:40px;border-radius:10px;background:#fff;color:#1B2A4A;display:grid;place-items:center;font-weight:800;font-size:18px;}
+#summit-chat-widget .sc-head h3{margin:0;font-size:15px;line-height:1.2;}
+#summit-chat-widget .sc-head p{margin:2px 0 0;font-size:12px;color:#B9C9DA;}
+#summit-chat-widget .sc-close{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:18px;font-family:inherit;}
+#summit-chat-widget .sc-lang{display:flex;gap:6px;margin-top:10px;}
+#summit-chat-widget .sc-lang button{flex:1;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;padding:7px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;}
+#summit-chat-widget .sc-lang button.sc-active{background:#fff;color:#1B2A4A;}
+#summit-chat-widget .sc-status{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#F6F8FA;border-bottom:1px solid #E6EBF0;font-size:11.5px;}
+#summit-chat-widget .sc-status span{padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #E2E8F0;}
+#summit-chat-widget .sc-messages{flex:1;overflow:auto;padding:12px;background:#FBFCFD;display:flex;flex-direction:column;gap:10px;}
+#summit-chat-widget .sc-msg{max-width:86%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;}
+#summit-chat-widget .sc-msg.sc-ai{background:#EEF2F6;color:#1C2027;border-bottom-left-radius:4px;align-self:flex-start;}
+#summit-chat-widget .sc-msg.sc-user{background:#1B2A4A;color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+#summit-chat-widget .sc-msg.sc-system{background:#FFF7ED;border:1px solid #FED7AA;color:#7C2D12;align-self:center;max-width:95%;font-size:13px;text-align:center;}
+#summit-chat-widget .sc-typing{align-self:flex-start;background:#EEF2F6;padding:10px 12px;border-radius:14px;color:#64748B;font-size:13px;}
+#summit-chat-widget .sc-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid #EEF1F4;background:#fff;}
+#summit-chat-widget .sc-quick button{border:1px solid #D6DEE7;background:#fff;border-radius:999px;padding:8px 11px;font-size:13px;cursor:pointer;min-height:36px;font-family:inherit;}
+#summit-chat-widget .sc-quick button:hover{border-color:#1B2A4A;}
+#summit-chat-widget .sc-composer{display:flex;gap:8px;padding:10px;border-top:1px solid #E6EBF0;background:#fff;}
+#summit-chat-widget .sc-composer input{flex:1;border:1px solid #D6DEE7;border-radius:999px;padding:11px 14px;outline:none;min-height:44px;font-family:inherit;font-size:14px;}
+#summit-chat-widget .sc-composer input:focus{border-color:#1B2A4A;box-shadow:0 0 0 3px rgba(27,42,74,.12);}
+#summit-chat-widget .sc-send{width:44px;height:44px;border-radius:50%;border:0;background:#C9A227;color:#fff;cursor:pointer;font-size:18px;flex-shrink:0;font-family:inherit;}
+#summit-chat-widget .sc-handoff{margin:2px 0 0;padding:12px;border:1px solid #DBE3EA;border-radius:12px;background:#fff;}
+#summit-chat-widget .sc-handoff label{font-size:12px;font-weight:700;color:#475569;display:block;margin:8px 0 4px;}
+#summit-chat-widget .sc-handoff input,#summit-chat-widget .sc-handoff textarea{width:100%;border:1px solid #D6DEE7;border-radius:10px;padding:10px 11px;font-family:inherit;font-size:14px;box-sizing:border-box;}
+#summit-chat-widget .sc-handoff textarea{resize:vertical;min-height:64px;}
+#summit-chat-widget .sc-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+#summit-chat-widget .sc-actions a,#summit-chat-widget .sc-actions button{flex:1;text-align:center;text-decoration:none;border-radius:999px;padding:10px 12px;font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid #D6DEE7;background:#fff;color:#1B2A4A;min-height:40px;display:flex;align-items:center;justify-content:center;font-family:inherit;}
+#summit-chat-widget .sc-actions .sc-primary{background:#1B2A4A;color:#fff;border-color:#1B2A4A;}
+#summit-chat-widget .sc-actions .sc-orange{background:#C9A227;color:#fff;border-color:#C9A227;}
