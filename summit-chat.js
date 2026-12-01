@@ -95,7 +95,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     '<div class="sc-actions"><button type="button" id="sc-liveChat" class="sc-primary">💬 '+(LANG==='zh'?'跟 Joe 实时聊':'Chat live with Joe')+'</button><a class="sc-orange" href="'+mail+'">✉️ '+(LANG==='zh'?'邮件发给 Joe':'Email Joe')+'</a><a href="tel:+19517422756">📞 Call 951-742-2756</a><button type="button" id="sc-copyLead">📋 '+(LANG==='zh'?'复制信息':'Copy info')+'</button></div></div>';
     addHTML(html);
     var live=$('sc-liveChat');
-    if(live) live.addEventListener('click',function(){ if(!openLiveChat()){ addMsg(LANG==='zh'?'实时聊天还在加载，稍等几秒再点一次就行。':'Live chat is still loading — please tap again in a few seconds.','ai'); } });
+    if(live) live.addEventListener('click',function(){ if(!openLiveChat()){ liveChatTries=(liveChatTries||0)+1; if(liveChatTries>=2){ addMsg(LANG==='zh'?'实时聊天现在打不开，请直接发邮件或打电话给 Joe，他会尽快跟进。':'Live chat isn\u2019t available right now — please email Joe or call him directly, he\u2019ll follow up shortly.','ai'); } else { addMsg(LANG==='zh'?'实时聊天还在加载，稍等几秒再点一次就行。':'Live chat is still loading — please tap again in a few seconds.','ai'); } } });
     var b=$('sc-copyLead');
     if(b) b.addEventListener('click',function(){var txt='Name: '+lead.name+'\nPhone: '+lead.phone+'\nNeed: '+lead.need+'\n— via Summit website chat';if(navigator.clipboard) navigator.clipboard.writeText(txt);b.textContent=LANG==='zh'?'已复制 ✓':'Copied ✓';});
   }
