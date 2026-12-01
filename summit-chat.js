@@ -37,9 +37,9 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     if(has('price','cost','how much','quote','报价','价格','多少钱','费用')) return {type:'text',text: zh||LANG==='zh' ?
       "报价要看现场，没法直接报一个死数 — 这点我不乱报。\n\n价格主要看：货架数量和规格、用新料还是二手料、仓库高度和城市、要不要办许可证。\n\nJoe 可以免费上门勘测，给你一份材料 + 人工分开的分项报价，中英文都行。要我帮你转给 Joe 留个电话吗？点下面「找 Joe 真人」就行。" :
       "I can’t give an exact price without seeing the site — and I won’t guess one.\n\nPricing depends on: rack quantity & size, new vs. used material, ceiling height & city, and whether permits are needed.\n\nJoe offers a free site assessment with an itemized material + labor quote (EN / 中文). Want me to connect you to Joe? Tap “Talk to Joe” below."};
-    if(has('houston','area','serve','location','where','区域','服务范围','哪里','休斯顿','los angeles','california')) return {type:'text',text: zh||LANG==='zh' ?
-      "我们总部在 City of Industry, CA，主要服务两个区域：\n• 南加州（洛杉矶及周边）\n• Houston, TX\n\n其他城市也不是完全不做 — 留个地址给 Joe，他确认能不能排 crew 过去。" :
-      "We’re based in City of Industry, CA and serve two main areas:\n• Southern California (LA area)\n• Houston, TX\n\nOutside those areas? Leave your city for Joe — he’ll confirm if we can send a crew."};
+    if(has('houston','chicago','atlanta','new jersey','芝加哥','亚特兰大','新泽西','area','serve','location','where','区域','服务范围','哪里','休斯顿','los angeles','california')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们总部在 City of Industry, CA，服务南加州、休斯敦、芝加哥、亚特兰大和新泽西州。\n\n其他城市也不是完全不做 — 留个地址给 Joe，他确认能不能排 crew 过去。" :
+      "We’re based in City of Industry, CA and serve Southern California, Houston, Chicago, Atlanta, and New Jersey.\n\nOutside those areas? Leave your city for Joe — he’ll confirm if we can send a crew."};
     if(has('used','second hand','二手','旧货架')) return {type:'text',text: zh||LANG==='zh' ?
       "有，新货架和二手货架都卖：立柱、横梁、层网都有库存。\n二手会按成色定价，通常比新料省不少，适合扩仓或临时仓。告诉 Joe 你要的高度、深度和数量，他帮你查现货。" :
       "Yes — we sell both new and used rack: uprights, beams, and wire decking in stock.\nUsed rack is priced by condition and usually saves a lot vs. new — good for expansions. Tell Joe your height, depth, and quantity and he’ll check stock."};
@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     if(has('how long','timeline','多久','工期','多长时间','when can')) return {type:'text',text: zh||LANG==='zh' ? "工期取决于仓库大小和项目类型。勘测后我们会给明确排期，不口头乱承诺。着急的项目直接打 951-742-2756 跟 Joe 说，通常能优先排。" : "It depends on warehouse size and project type. After the site assessment we give you a firm schedule — no vague promises. In a rush? Call Joe at 951-742-2756 and he’ll try to prioritize it."};
     if(has('contact','phone','email','电话','邮箱','联系方式','地址','address')) return {type:'text',text:"Joe · Sales Director\n📞 951-742-2756\n✉️ sale@summitpalletracking.com\n📍 999 Stimson Ave, City of Industry, CA 91745\n\nYou can also tap “Talk to Joe” and leave your number — he’ll call you back."};
     if(has('hello','hi','你好','您好','hey')) return {type:'text',text: zh||LANG==='zh' ? "你好！你想了解哪方面？安装、买货架（二手也有）、拆除回收、还是许可证？我都能先帮你答。" : "Hi there! What can I help with — installation, buying rack (new or used), removal, or permits?"};
-    if(has('service','服务','做什么','what do you do','业务')) return {type:'text',text: zh||LANG==='zh' ? "我们 Summit Industrial Group（2020 年成立）主要做：\n• 货架安装 / 改造 / 扩仓\n• 拆除与回收（可抵价）\n• 新 & 二手货架销售\n• 布局规划 + 许可证文档\n• 仓库监控安装\n服务南加州和 Houston，中英双语。你现在最需要哪一项？" : "Summit Industrial Group (since 2020) does:\n• Racking installation & reconfiguration\n• Removal & recycling (with buyback credit)\n• New & used rack sales\n• Layout planning + permit documentation\n• Security camera installation\nServing SoCal & Houston, bilingual EN/中文. Which one do you need?"};
+    if(has('service','服务','做什么','what do you do','业务')) return {type:'text',text: zh||LANG==='zh' ? "我们 Summit Industrial Group（2020 年成立）主要做：\n• 货架安装 / 改造 / 扩仓\n• 拆除与回收（可抵价）\n• 新 & 二手货架销售\n• 布局规划 + 许可证文档\n• 仓库监控安装\n服务南加州、休斯敦、芝加哥、亚特兰大和新泽西州，中英双语。你现在最需要哪一项？" : "Summit Industrial Group (since 2020) does:\n• Racking installation & reconfiguration\n• Removal & recycling (with buyback credit)\n• New & used rack sales\n• Layout planning + permit documentation\n• Security camera installation\nServing Southern California, Houston, Chicago, Atlanta, and New Jersey, bilingual EN/中文. Which one do you need?"};
     return {type:'handoff'};
   }
   function handleUser(text){
