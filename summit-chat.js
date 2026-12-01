@@ -119,7 +119,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     '<div class="sc-actions"><button type="button" id="sc-liveChat" class="sc-primary">💬 '+(LANG==='zh'?'跟 Joe 实时聊':'Chat live with Joe')+'</button><a class="sc-orange" href="'+mail+'">✉️ '+(LANG==='zh'?'邮件发给 Joe':'Email Joe')+'</a><a href="tel:+19517422756">📞 Call 951-742-2756</a><button type="button" id="sc-copyLead">📋 '+(LANG==='zh'?'复制信息':'Copy info')+'</button></div></div>';
     addHTML(html);
     var live=$('sc-liveChat');
-    if(live) live.addEventListener('click',function(){ if(!openLiveChat()){ liveChatTries=(liveChatTries||0)+1; if(liveChatTries>=2){ window.open('https://tawk.to/chat/6b0e67f0120b2f2d81c2052b/1k8o4c15t','_blank'); addMsg(LANG==='zh'?'已经在新窗口帮你打开了实时聊天，直接在里面跟 Joe 聊就行。':'I’ve opened the live chat in a new window — you can talk to Joe right there.','ai'); } else { addMsg(LANG==='zh'?'实时聊天还在加载，稍等几秒再点一次就行。':'Live chat is still loading — please tap again in a few seconds.','ai'); } } });
+    if(live) live.addEventListener('click',function(){ if(!openLiveChat()){ window.open('https://tawk.to/chat/6b0e67f0120b2f2d81c2052b/1k8o4c15t','_blank'); addMsg(LANG==='zh'?'已经在新窗口帮你打开了实时聊天，直接在里面跟 Joe 聊就行。':'I’ve opened the live chat in a new window — you can talk to Joe right there.','ai'); } });
     var b=$('sc-copyLead');
     if(b) b.addEventListener('click',function(){var txt='Name: '+dispName+'\nPhone: '+lead.phone+'\nNeed: '+lead.need+'\n— via Summit website chat';if(navigator.clipboard) navigator.clipboard.writeText(txt);b.textContent=LANG==='zh'?'已复制 ✓':'Copied ✓';});
   }
