@@ -69,7 +69,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
       "现金、支票、Zelle、刷卡都可以。\n一般是先付一部分定金，尾款按完工进度付，具体写在报价和合同里，Joe 会跟你确认清楚再开工。" :
       "Cash, check, Zelle, and card are all accepted.\nTypically a deposit up front with the balance on completion — the exact terms are written in the quote and contract, and Joe confirms them with you before work starts."};
     if(has('timeline','多久','工期','多长时间','when can') || (has('how long') && has('install','take','job','project','done','finish'))) return {type:'text',text: zh||LANG==='zh' ? "工期取决于仓库大小和项目类型。勘测后我们会给明确排期，不口头乱承诺。\n着急的项目直接打 951-742-2756 跟 Joe 说，通常能优先排。" : "It depends on warehouse size and project type. After the site assessment we give you a firm schedule — no vague promises.\nIn a rush? Call Joe at 951-742-2756 and he’ll try to prioritize it."};
-    if(has('houston','chicago','atlanta','new jersey','芝加哥','亚特兰大','新泽西','area','serve','location','where','区域','服务范围','哪里','休斯顿','los angeles','california')) return {type:'text',text: zh||LANG==='zh' ?
+    if(has('houston','chicago','atlanta','new jersey','芝加哥','亚特兰大','新泽西','area','serve','location','where','区域','服务范围','哪里','哪些地方','哪些城市','休斯顿','los angeles','california')) return {type:'text',text: zh||LANG==='zh' ?
       "我们总部在 City of Industry, CA，服务整个南加州（洛杉矶、橙县、内陆帝国一带）、休斯敦、芝加哥、亚特兰大和新泽西州。\n\n其他城市也不是完全不做 — 留个地址给 Joe，他确认能不能排 crew 过去。" :
       "We’re based in City of Industry, CA and serve all of Southern California (LA, Orange County, Inland Empire), Houston, Chicago, Atlanta, and New Jersey.\n\nOutside those areas? Leave your city for Joe — he’ll confirm if we can send a crew."};
     if(has('camera','security','监控','摄像头','安防')) return {type:'text',text: zh||LANG==='zh' ?
