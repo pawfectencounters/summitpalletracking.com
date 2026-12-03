@@ -84,6 +84,87 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
       "可以帮忙。我们做布局规划，也提供 permit-ready 的文档支持（图纸和资料按城市要求准备）。\n\n简单说：超过 5 英尺 9 英寸的货架要办建筑许可；8 英尺及以上要持证工程师的盖章计算；货物顶部超过 12 英尺（轮胎、A 类塑料等高危物品超过 6 英尺），消防局还要审核存放方案。\n\n能不能过、要多久，要看城市和货架高度 — 这些细节客服会在免费勘测时跟你确认，不会先给你打包票。告诉客服仓库在哪个城市、货架多高，我们帮你查。" :
       "Yes, we can help. We do layout planning and permit-ready documentation — drawings and paperwork prepared to city requirements.\n\nThe short version: racks over 5 ft 9 in need a building permit; racks 8 ft and over need stamped engineering from a licensed engineer; and if the top of your goods is over 12 ft (6 ft for high-hazard goods like tires or Group A plastics), the fire department also has to approve the storage plan.\n\nApproval timing depends on the city and rack height, so our team confirms the specifics during the free site assessment — no empty promises up front. Tell us the warehouse city and rack height and we'll check."};
     // --- end permit knowledge ---
+    // --- Products, quotes, delivery, buyback, install, repair (ai-chat-knowledge-base-v2-2026-12-03.md, 2026-12-03) ---
+    // Price rule: explain the framework, collect the full info set, hand off for a formal quote — never commit to a firm price in chat.
+    // Red line: only warehouse is City of Industry, CA. No out-of-state pickup; out-of-state orders ship from CA.
+    if(has('español','espanol','habla','hablas','hablo','spanish','西语','西班牙语')) return {type:'text',text:
+      "Sí, hablamos español — nuestro equipo trabaja en inglés,中文 y español.\nCuéntenos qué necesita (instalación, compra de racks nuevos o usados, desmontaje y reciclaje) y le atendemos.\n(Yes — our team works in English, Chinese, and Spanish.)"};
+    if(has('sell my','sell our','do you buy','buy used','buy back','你们收','收不收','收购','回收','想卖','卖我的','get rid of my rack') && !has('多少钱','how much','cost','price','费用')) return {type:'text',text: zh||LANG==='zh' ?
+      "收 — 回收二手货架是我们的主业之一，一般是仓库搬仓、关仓或者改造的时候。我们收立柱、横梁、网片。\n评估需要：仓库在哪个城市、货架高度和深度、大概有多少，有照片更好 — 客服会安排免费上门评估，回收价以评估为准，我不在聊天里报数。" :
+      "Yes — buying back used pallet racking is one of our core services, usually when a warehouse is moving, closing, or reconfiguring. We buy uprights, beams, and wire decks.\nTo evaluate yours, tell us the city, the rack heights and depths, roughly how much you have, and send photos if you can — our team will arrange a free on-site evaluation. I can't quote a buyback price in chat; it depends on condition, specs, and quantity."};
+    if(has('how does buyback','buyback work','buyback process','回收流程','回收怎么','卖给你们','sell them to you','sell to you','sell it to you')) return {type:'text',text: zh||LANG==='zh' ?
+      "回收流程是四步：\n1. 你告诉我们城市、仓库里有什么货架（高度、深度、数量），有照片发照片；\n2. 我们免费上门评估；\n3. 客服把回收报价和拆除方案一起给你，一份报价看全；\n4. 你确认后，我们的施工队进场拆除、清场。\n回收价格要看成色、规格和数量 — 这正是上门评估要确认的。" :
+      "Buyback works in four steps:\n1. You tell us the city and what's there (heights, depths, quantity) and send photos if you have them;\n2. We do a free on-site evaluation;\n3. Our team gives you the buyback offer together with the teardown plan, in one quote;\n4. If you go ahead, our crew tears down and clears out.\nThe buyback value depends on condition, specs, and quantity — that's what the evaluation is for."};
+    if(has('vacating','moving warehouse','closing our warehouse','closing my warehouse','搬仓','搬仓库','仓库搬家','关仓','shutting down','lease is up','租约到期','清空仓库','empty our warehouse')) return {type:'text',text: zh||LANG==='zh' ?
+      "可以 — 这正是我们做的活：拆除、回收、清场一个项目做完，我们自己的施工队把仓库清空。\n告诉我们仓库城市、大概有多少货架、你的时间要求，客服约免费评估，把排期写进报价里。" :
+      "Yes — that's exactly the job we do: teardown, buyback, and clear-out as one project, with the space emptied by our own crew.\nTell us the warehouse city, roughly how much racking is there, and your timing, and our team will schedule a free evaluation and put the schedule in the quote."};
+    if((has('upright','立柱') && has('depth','deep','深度','42','44','48','30')) || has('how deep','what depth','upright depth','立柱深度','立柱多深','30 inch','30-inch','30"','30英寸')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们的立柱只有三种深度：42\"、44\"、48\"。30\" 深的立柱我们没有 — 需要这个深度的话我们供不了，先跟你讲清楚。\n常见高度是 12、16、20 英尺。告诉我你要的高度、深度和数量，客服帮你查现货。" :
+      "Our uprights come in three depths: 42\", 44\", and 48\". We don't carry 30\"-deep uprights — if you need that depth, we can't supply it, and we'd rather tell you up front.\nCommon heights are 12 ft, 16 ft, and 20 ft. Tell me the height, depth, and quantity you need and our team will check stock."};
+    if(has('beam','横梁') && has('length','long','size','多长','尺寸','lengths','9 ft','9ft','9-foot','9英尺','available','有货','有没有','in stock','8 ft','10 ft','12 ft','8ft','10ft','12ft')) return {type:'text',text: zh||LANG==='zh' ?
+      "横梁有 8 英尺（96\"）、9、10、12 英尺，新货二手都有。\n价格看规格、新旧和数量 — 告诉我你要的长度、数量、城市，还有自提还是送货，客服帮你查现货和报价。" :
+      "We stock beams in 8 ft (96\"), 9 ft, 10 ft, and 12 ft, new and used.\nPricing depends on size, new vs. used, and quantity — tell me the length and how many you need, plus your city and pickup or delivery, and our team will check stock and quote."};
+    if(has('wire deck','wiredeck','网片','层网')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们的网片标准尺寸是 42\"×46\"，新的二手都有。\n价格看新旧和数量。告诉我你要多少张、要新的还是二手的、自提还是送货，客服给你报价。" :
+      "Our standard wire deck is 42\"×46\", available new and used.\nPricing depends on new vs. used and quantity. Tell me how many you need, new or used, and whether it's pickup or delivery, and our team will quote."};
+    if(has('pallet support','column protector','leg protector','row spacer','protector','配件','护角','护腿','托盘支撑','accessories','accessory')) return {type:'text',text: zh||LANG==='zh' ?
+      "有 — pallet supports、护角/护腿、row spacers 这类配件，新旧都有。\n告诉我你要哪种、多少个；发张照片更好，客服帮你对上型号。" :
+      "Yes — pallet supports, upright/leg protectors, row spacers, and similar accessories, new and used.\nTell me which item and how many; a photo of what you're matching helps our team confirm the right part."};
+    if(has('used rack','used racking','二手货架','second hand','second-hand','used vs','new or used','新还是旧','买二手')) return {type:'text',text: zh||LANG==='zh' ?
+      "有，新货架和二手货架都卖，立柱、横梁、网片都有。\n二手按成色定价，通常比新货省 30–50%，适合扩仓、临时仓或者预算紧的项目；新货适合规格统一、长期使用的仓。我们卖的货都会把品牌、型号、承重记清楚。\n告诉我们你要的高度、深度和数量，帮你查现货。" :
+      "Yes — we sell both new and used rack: uprights, beams, and wire decking.\nUsed rack is priced by condition and typically runs 30–50% less than new — good for expansions, temporary space, or tight budgets. New rack is best for uniform specs and long-term use. Either way, we document the brand, model, and capacity of what we sell.\nTell us the height, depth, and quantity and we'll check stock."};
+    if(has('what do you sell','what products','sell racking','卖什么','有什么货','卖哪些','what can i buy')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们卖托盘货架 — 立柱、横梁、42\"×46\" 网片，还有 pallet support、护角/护腿等配件，新货二手都有。\n另外也做安装、拆除回收、布局规划、permit 文件支持、货架维修和仓库监控安装。说一下你的需求，我帮你对上。" :
+      "We sell pallet racking — uprights, beams, and 42\"×46\" wire decks — plus accessories like pallet supports and upright protectors, in both new and used.\nWe also install, remove and buy back racking, do layout planning and permit documentation, rack repair, and warehouse security camera installation. Tell me what you're working on and I'll point you the right way."};
+    if(has('what do you need','need from me','for a quote','报价需要','需要什么信息','需要提供什么','get a quote','want a quote','need a quote','要报价','想报价','怎么报价','如何报价','报价流程','quote process')) return {type:'text',text: zh||LANG==='zh' ?
+      "出正式报价需要五样信息：\n1. 公司名\n2. 要什么 — 品名和规格（比如立柱高度、深度，横梁长度）\n3. 数量\n4. 仓库在哪个城市\n5. 自提还是送货\n齐了客服就给你出正式的分项报价。大项目还可以免费上门勘测，量完尺寸再报，不靠猜。" :
+      "For a formal quote we need five things:\n1. Your company name\n2. What you need — item and specs (for example upright height and depth, beam length)\n3. Quantity\n4. The warehouse city\n5. Pickup or delivery\nWith that, our team prepares a formal itemized quote. For a big project we also offer a free on-site assessment, so the quote is based on measurements, not guesses."};
+    if(has('company name','公司名','公司名称','why do you need my','为什么要公司','要公司名')) return {type:'text',text: zh||LANG==='zh' ?
+      "正式报价是出给公司的，所以出报价前需要公司名 — 这是我们的规矩。\n小单（几张网片、几根立柱、几根横梁）留个电话就行，可以直接帮你处理。" :
+      "Formal quotes are issued to a company, so we need the company name before our team can prepare one — that's our rule for project quotes.\nFor a small order (a few wire decks, beams, or uprights), a phone number is enough and we can help you right away."};
+    if(has('discount','bulk','wholesale','折扣','批发','批量','优惠','volume')) return {type:'text',text: zh||LANG==='zh' ?
+      "数量是价格因素之一 — 整单带规格和数量来，单价会比零散买更好。\n折扣比例我不在聊天里承诺；把清单和公司名发来，客服按整单给你报。" :
+      "Quantity is one of the pricing factors — a full list with sizes and quantities gets a better unit price than one-off pieces.\nI can't promise a discount percentage in chat; send your list and company name and our team will quote the whole order properly."};
+    if(has('site assessment','free assessment','estimate','勘测','上门评估','免费评估','site visit','上门量','come measure','come out and look')) return {type:'text',text: zh||LANG==='zh' ?
+      "上门勘测是免费的。客服到现场量尺寸、看布局和施工条件，然后给你材料 + 人工分开列的分项报价。\n告诉我仓库在哪个城市、大概想做什么，我帮你转给客服约时间 — 也可以直接打 951-742-2756。" :
+      "Yes — the site assessment is free. Our team comes out, measures the space, checks the layout and what the job needs, and then gives you an itemized material + labor quote.\nTell me your warehouse city and roughly what you're planning, and I'll pass it to the team to schedule — or call 951-742-2756."};
+    if(has('capacity','load capacity','承重','承载','how much weight','能放多重','放多重','weight can','weight limit')) return {type:'text',text: zh||LANG==='zh' ?
+      "承重看立柱和横梁的具体规格和组合方式 — 没有一个统一数字，我也不会猜，超载正是货架出事的原因。\n排头上的承重牌写了这一排的额定上限，绝不能超过。把品牌型号和你要存的货（托盘重量）发来，客服帮你确认承重。" :
+      "Capacity depends on the exact upright and beam specs and how the rack is configured — there is no single number, and I won't guess one, because overloading is how racks fail.\nThe load plaque on the end of the row states the rated limit for that rack; never load above it. If you send us the brand/model and what you're storing (pallet weights), our team will confirm the rating."};
+    if((has('install','安装') && has('cost','how much','price','多少钱','费用','收费','quote')) || has('安装费','installation cost','install cost')) return {type:'text',text: zh||LANG==='zh' ?
+      "安装费看工程量 — 多少个 bay、货架多高、新料还是二手、在哪个城市、要不要办 permit — 所以我不在聊天里报数。\n我们的做法是免费上门勘测，然后给材料 + 人工分开列的分项报价，安装部分花多少写得清清楚楚。告诉我仓库城市和大概多少货架，我帮你转给客服。" :
+      "Installation pricing depends on the size of the job — how many bays, rack height, new or used material, the city, and whether permits are needed — so I won't quote a number in chat.\nWhat we do is a free site assessment, then an itemized material + labor quote, so you see exactly what the installation part costs. Tell me your warehouse city and roughly how much racking, and I'll pass it to the team."};
+    if(has('price','cost','how much','quote','报价','价格','多少钱','费用','收费')) return {type:'text',text: zh||LANG==='zh' ?
+      "价格是浮动的，我不在聊天里报死价 — 先讲清楚价格是怎么构成的：\n• 新货还是二手 — 二手通常比新货省 30–50%\n• 规格尺寸 — 立柱高度、深度，横梁长度\n• 数量 — 量大单价不一样\n• 是否含安装 — 只买料，还是连装\n• 是否含运费 — 自提，还是送货（看距离和数量）\n把公司名、要什么（规格+数量）、城市、自提还是送货发给我，客服给你出正式的分项报价。上门勘测是免费的。" :
+      "Prices move with the market, so I won't lock in a number in chat — here's how pricing works:\n• New vs. used — used racking typically runs 30–50% less than new\n• Size and specs — upright height and depth, beam length\n• Quantity — volume changes the unit price\n• Installation — whether you need us to install, or material only\n• Freight — pickup at our warehouse, or delivery (distance and quantity)\nGive me your company name, what you need (sizes + quantity), your city, and pickup or delivery — our team will work up a formal, itemized quote. Site assessments are free."};
+    if(has('pick up','pickup','pick-up','自提','自己来取','来取货','提货','come get')) return {type:'text',text: zh||LANG==='zh' ?
+      "可以自提 — 在 City of Industry 仓库（999 Stimson Ave），需要提前预约，我们好把货备好。\n打 951-742-2756 约时间，周一到周五 8:00–17:00。" :
+      "Yes — pickup is at our City of Industry warehouse (999 Stimson Ave), by appointment so we can have your order ready.\nCall 951-742-2756 to schedule a time, Monday–Friday 8:00–5:00."};
+    if(has('out of state','out-of-state','another state','ship to','shipping','do you ship','can you ship','别的州','外州','运到','发货到','寄到','ship it')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们只有 City of Industry 一个仓库，加州以外没有堆场，所以外州没法本地自提。\n可以做的是从加州发货：把你的清单和城市/ZIP 发来，客服按数量给你报含运费的到货价。休斯顿的项目也一样 — 货从加州发，施工队出差过去。" :
+      "Our only warehouse is in City of Industry, California — we don't have a yard in other states, so local pickup outside California isn't something we can offer.\nWhat we can do is ship your order from California: send us your item list and your city/ZIP, and our team will quote a delivered price based on the quantity. Houston projects work the same way — material ships from California and our crew travels."};
+    if(has('deliver','delivery','送货','运费','freight','送到')) return {type:'text',text: zh||LANG==='zh' ?
+      "送。我们负责送货的话，运费按数量和距离算，会一起算进正式报价 — 所以送货时才需要你给送货地址。\n告诉我你要什么、多少、送到哪个城市/ZIP，客服连运费一起报。自提也可以，在 City of Industry 仓库。" :
+      "Yes, we deliver. Freight depends on quantity and distance, so it's calculated into your formal quote — that's why we ask for the delivery address when we're the ones delivering.\nTell me what you need, how many, and the delivery city/ZIP, and our team will quote it with freight included. Pickup in City of Industry is always an option too."};
+    if(has('where are you','located','location','your address','地址','在哪','哪里','在哪里','hours','营业时间','几点开门','几点营业','when are you open','are you open')) return {type:'text',text: zh||LANG==='zh' ?
+      "我们的仓库和办公室在 999 Stimson Ave, City of Industry, CA 91745。营业时间周一到周五 8:00–17:00。电话 951-742-2756，邮箱 sale@summitpalletracking.com。\n本地服务南加州，休斯顿做项目（货从加州发、施工队出差）。自提只能在 City of Industry 仓库。" :
+      "Our warehouse and office are at 999 Stimson Ave, City of Industry, CA 91745. Hours are Monday–Friday, 8:00 am–5:00 pm. Phone 951-742-2756, email sale@summitpalletracking.com.\nWe serve Southern California locally, and Houston for projects (material ships from California and our crew travels). Pickup is at the City of Industry warehouse only."};
+    if(has('install process','installation process','安装流程','安装过程','安装步骤','how do you install','installation work')) return {type:'text',text: zh||LANG==='zh' ?
+      "安装流程是五步：\n1. 免费上门勘测 — 量尺寸、看布局；\n2. 出正式分项报价；\n3. 需要办 permit 的，我们提供文件支持（准备材料、协调持证工程师出盖章计算）；\n4. 我们的施工队进场安装，按规范和 code 施工、货架打锚固定；\n5. 完工后和你一起验收。\n告诉我们城市和你的计划，从勘测开始。" :
+      "Installation runs in five steps:\n1. Free site assessment — we measure and check the layout;\n2. A formal itemized quote;\n3. Permit documentation support if your job needs it (we prepare the paperwork and coordinate with a licensed engineer for stamped calculations);\n4. Installation by our crew, to spec and to code, with racks anchored;\n5. A final check of the finished rows with you.\nTell us the city and what you're planning and we'll start with the assessment."};
+    if((has('prepare','准备') && has('install','安装','施工')) || has('before installation','安装前','install day')) return {type:'text',text: zh||LANG==='zh' ?
+      "这些在免费勘测时就定下来：客服确认布局、看地面和施工区域，告诉你哪些地方要清空、施工怎么跟你的日常运营错开。\n如果施工区货架上的货要先卸下来，勘测时就会跟你讲明 — 不会等到开工那天才说。" :
+      "Most of that gets settled at the free site assessment: our team confirms the layout, checks the floor and the work area, and tells you what needs to be cleared and how the work is scheduled around your operation.\nIf goods have to come off the racks in the work area, the team will flag it then — no surprises on install day."};
+    if(has('damag','bent','撞坏','撞了','变形','损坏','repair','维修','修理','forklift hit','hit by a forklift')) return {type:'text',text: zh||LANG==='zh' ?
+      "先讲安全：把那一格的货卸下来、停用，等检查完再说 — 撞弯的立柱承重会掉很多。\n然后把损坏照片和仓库地址发给我们。我们做货架维修和部件更换：维修用厂家部件或者工程化的维修套件，承重的立柱绝不能自己焊一焊就接着用。客服会评估是能修还是要换。" :
+      "First, safety: unload that bay and keep it out of service until it's checked — a bent upright can be carrying far less than its rated load.\nThen send us a photo of the damage and the warehouse address. We repair and replace damaged rack components; repairs use the manufacturer's parts or an engineered repair kit — never an in-house welded patch on a load-bearing upright. Our team will assess whether it can be repaired or needs to be replaced."};
+    if(has('inspect','安全检查','安全巡检','巡检','检查货架','safety check')) return {type:'text',text: zh||LANG==='zh' ?
+      "做 — 货架安全检查是我们维修服务的一部分。检查内容包括立柱、横梁有没有损坏、地脚锚栓、安全销、承重牌。\n给业主的通常做法：叉车撞到任何一下马上上报，主管每月巡一遍通道，全面检查一年一次 — 另外每次撞击、超载、改动布局之后都要再查。告诉我们城市和货架量，客服帮你安排。" :
+      "Yes — rack safety checks are part of our repair service. An inspection covers uprights and beams for damage, anchors, safety clips, and load plaques.\nThe usual practice for owners: forklift operators report any hit immediately, a supervisor walks the aisles monthly, and a full inspection happens once a year — plus right after any impact, overload, or reconfiguration. Tell us your city and how much racking you have and the team will set it up."};
+    if(has('anchor','锚固','地脚','打锚','bolt down','bolted','bolts')) return {type:'text',text: zh||LANG==='zh' ?
+      "要。每根立柱的底板都要按这个工程指定的地脚螺栓固定在混凝土地面上，地面本身也要扛得住载荷。\n不打锚的货架有安全风险 — 地震时货架会移位、倾倒甚至塌。还有一点：打了锚不等于不用办证 — 锚固的货架算固定货架，小型可移动货架的豁免不适用。" :
+      "Yes. Every upright base plate should be bolted to the concrete slab with the anchors specified for the job, and the slab has to be able to take the loads.\nUnanchored racks are a safety risk — in an earthquake a rack can walk, tip, or collapse. Anchoring doesn't avoid permits, either: an anchored rack is fixed racking, so the small movable-rack permit exemption doesn't apply to it."};
+    // --- end v2 knowledge block ---
     if(has('buyback','回收价','卖旧','旧货架卖','撤仓','卖掉','能卖多少钱')) return {type:'text',text: zh||LANG==='zh' ?
       "收，撤仓回收是我们的主业之一。\n价格一般是市价的 30%–40%，具体看货架的成色、规格和数量；整仓拆除、清场一条龙，拆下来的货架款可以直接抵一部分人工费。\n把仓库地址和大概数量发给客服，客服安排人上门评估，给你个实在价。" :
       "Yes — buyback is one of our core services.\nWe typically pay 30%–40% of market price, depending on condition, size, and quantity. Full teardown and clear-out included, and the buyback value can offset part of the labor cost.\nSend us the warehouse address and rough quantity and we’ll arrange an on-site evaluation with a firm price."};
@@ -180,6 +261,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
   $('sc-composer').addEventListener('submit',function(e){e.preventDefault();var v=$('sc-input').value.trim();if(!v) return;$('sc-input').value='';handleUser(v);});
   setLang(LANG);
 })();
+
 
 
 
