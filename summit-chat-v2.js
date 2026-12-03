@@ -172,8 +172,8 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
       "报价要看现场，没法直接报一个死数 — 这点我不乱报。\n\n价格主要看这几样：货架的数量和规格（立柱多高、横梁多长）、用新料还是二手料、仓库层高和所在城市、要不要办许可证。\n\n我们可以免费上门勘测，给你一份材料 + 人工分开列的分项报价，中英文都行。告诉我仓库大概多大、在哪个城市，我先帮你记下来转给客服；或者直接点「找真人客服」留电话。" :
       "I can’t give an exact price without seeing the site — and I won’t guess one.\n\nPricing depends on: rack quantity and size (upright height, beam length), new vs. used material, ceiling height and city, and whether permits are needed.\n\nWe offer a free site assessment and an itemized material + labor quote (EN / 中文). Tell me roughly how big your warehouse is and which city it’s in, and I’ll pass it to our team — or tap “Talk to a live agent” and leave your number."};
     if(has('尺寸','多高','多长','多大','size','dimension','wire deck','层网','规格') || (has('how tall','how long') && has('beam','upright','rack','deck','横梁','立柱','货架'))) return {type:'text',text: zh||LANG==='zh' ?
-      "尺寸很全，新货二手都有现货：\n• 立柱：8 英尺到 24 英尺高\n• 横梁：8 / 9 / 10 / 12 英尺\n• 层网（wire deck）：36\"×42\"、42\"×46\"、42\"×56\"\n\n告诉我你要的高度、深度和数量，我帮你记下来，客服帮你查现货和报价。" :
-      "We stock a full range, new and used:\n• Uprights: 8 ft to 24 ft high\n• Beams: 8 / 9 / 10 / 12 ft\n• Wire decks: 36\"×42\", 42\"×46\", 42\"×56\"\n\nTell me the height, depth, and quantity you need and I’ll note it down — our team will check stock and pricing."};
+      "我们的标准尺寸，新货二手都有：\n• 立柱：深 42\" / 44\" / 48\"，常见高度 12 / 16 / 20 英尺（30\" 深的立柱我们没有）\n• 横梁：8 / 9 / 10 / 12 英尺\n• 层网（wire deck）：42\"×46\"\n\n其他尺寸库存会变 — 告诉我你要的高度、深度和数量，留个联系方式，客服帮你查现货确认。" :
+      "Our standard range, new and used:\n• Uprights: 42\", 44\", and 48\" deep; common heights 12 ft, 16 ft, and 20 ft (we don't carry 30\"-deep uprights)\n• Beams: 8 / 9 / 10 / 12 ft\n• Wire decks: 42\"×46\"\n\nStock on other sizes changes — tell me the height, depth, and quantity you need and leave your contact info, and our team will check and confirm."};
     if(has('used','second hand','二手','旧货架')) return {type:'text',text: zh||LANG==='zh' ?
       "有，新货架和二手货架都卖，立柱、横梁、层网都有库存。\n二手按成色定价，通常比新料省不少，适合扩仓、临时仓或者预算紧的项目；新料适合要长期用、规格统一的仓。\n告诉客服你要的高度、深度和数量，客服帮你查现货、报个价。" :
       "Yes — we sell both new and used rack: uprights, beams, and wire decking in stock.\nUsed rack is priced by condition and usually saves a lot vs. new — good for expansions, temporary space, or tight budgets. New rack is best for long-term use and uniform specs.\nTell us your height, depth, and quantity and we’ll check stock and pricing."};
@@ -181,25 +181,25 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
       "做，拆除回收是我们的主业之一。\n整仓拆除、清场、回收一条龙，都是自己的 crew，拆下来的货架还能抵一部分费用（buyback credit）。\n仓库地址和大概数量发给客服，就能安排评估和排期。" :
       "Yes — removal & recycling is one of our core services.\nFull teardown and clear-out by our own crew, with buyback credit on the racking we remove.\nSend us the address and rough quantity and we’ll arrange an evaluation and schedule."};
     if(has('install','安装','装货架','setup','erect')) return {type:'text',text: zh||LANG==='zh' ?
-      "安装我们全包：新装、改造、扩仓都可以，自己的 insured crew，按规范和 code 施工，装完会检查。\n工期看规模 — 小仓几天，大项目分阶段做，尽量不耽误你正常出货。\n免费勘测后客服会给你明确工期和分项报价。" :
-      "We handle full installation: new installs, reconfigures, and expansions, with our own insured crew — installed to spec and to code, and inspected after.\nTimeline depends on size (small jobs a few days, larger projects in phases, scheduled around your operations).\nWe’ll give you a firm timeline and itemized quote after the free site assessment."};
+      "安装我们全包：新装、改造、扩仓都可以，自己的 insured crew，按规范和 code 施工，装完会检查。\n工期按每个项目定 — 规模、现场条件和排期都不一样，不在这里报死。免费勘测后，客服会把确认好的工期写进分项报价里。" :
+      "We handle full installation: new installs, reconfigures, and expansions, with our own insured crew — installed to spec and to code, and inspected after.\nTimeline depends on the project — size, site conditions and schedule. We confirm the timeline in your quote after a free site assessment, along with an itemized quote."};
 
     if(has('delivery','送货','运费','送到','deliver')) return {type:'text',text: zh||LANG==='zh' ?
       "可以安排送货。费用和时间看距离和数量，客服报价的时候会一起算进去。\n告诉我送货地址和要的东西，我帮你记下来转给客服。" :
       "Yes, delivery can be arranged. Cost and timing depend on distance and quantity — we include it in the quote.\nTell me the delivery address and what you need and I’ll pass it to our team."};
     if(has('付款','怎么付','payment','pay','定金','deposit','刷卡','zelle','现金','支票')) return {type:'text',text: zh||LANG==='zh' ?
-      "现金、支票、Zelle、刷卡都可以。\n一般是先付一部分定金，尾款按完工进度付，具体写在报价和合同里，客服会跟你确认清楚再开工。" :
-      "Cash, check, Zelle, and card are all accepted.\nTypically a deposit up front with the balance on completion — the exact terms are written in the quote and contract, and our team confirms them with you before work starts."};
-    if(has('timeline','多久','工期','多长时间','when can') || (has('how long') && has('install','take','job','project','done','finish'))) return {type:'text',text: zh||LANG==='zh' ? "工期取决于仓库大小和项目类型。勘测后我们会给明确排期，不口头乱承诺。\n着急的项目直接打 951-742-2756，跟客服说一声，通常能优先排。" : "It depends on warehouse size and project type. After the site assessment we give you a firm schedule — no vague promises.\nIn a rush? Call us at 951-742-2756 and we’ll try to prioritize it."};
+      "现金、支票、Zelle 都可以。\n付款安排会在正式报价里确认 — 把你的需求发给客服，客服出报价时把付款安排一起写明跟你确认。" :
+      "We accept cash, check, and Zelle.\nPayment terms are confirmed in your quote — send us what you need and our team will lay out the payment arrangement together with the formal quote."};
+    if(has('timeline','多久','工期','多长时间','when can') || (has('how long') && has('install','take','job','project','done','finish'))) return {type:'text',text: zh||LANG==='zh' ? "工期按每个项目定 — 规模、现场条件和排期都不一样。免费勘测后，客服会把工期写进报价里确认。\n着急的话，直接打 951-742-2756 跟客服沟通。" : "Timeline depends on the project — size, site conditions and schedule. We confirm the timeline in your quote after a free site assessment.\nIn a rush? Call us at 951-742-2756 and talk it through with our team."};
     if(has('houston','chicago','atlanta','new jersey','芝加哥','亚特兰大','新泽西','area','serve','location','where','区域','服务范围','哪里','哪些地方','哪些城市','休斯顿','los angeles','california')) return {type:'text',text: zh||LANG==='zh' ?
-      "我们总部在 City of Industry, CA，服务整个南加州（洛杉矶、橙县、内陆帝国一带）、休斯敦、芝加哥、亚特兰大和新泽西州。\n\n其他城市也不是完全不做 — 留个地址给客服，客服确认能不能排 crew 过去。" :
-      "We’re based in City of Industry, CA and serve all of Southern California (LA, Orange County, Inland Empire), Houston, Chicago, Atlanta, and New Jersey.\n\nOutside those areas? Leave your city with us — we’ll confirm if we can send a crew."};
+      "我们总部在 City of Industry, CA。服务范围：南加州（洛杉矶、橙县、内陆帝国一带）是主场 — 安装、拆除、回收、送货、自提都在这边；休斯顿做项目 — 货从加州发、施工队出差，那边没有仓库、不能自提。\n\n其他州的订单可以从加州发货，按数量报含运费的到货价；外州的安装项目，把城市和需求发给客服确认。" :
+      "We're based in City of Industry, CA. Our service area is Southern California (LA, Orange County, Inland Empire) for installation, removal, buyback, delivery and pickup, plus Houston for projects — material ships from California and our crew travels; there's no Houston warehouse and no local pickup there.\n\nFor other states we can ship your order from California and quote a delivered price by quantity. For installation projects elsewhere, send us the city and the job and our team will confirm."};
     if(has('camera','security','监控','摄像头','安防')) return {type:'text',text: zh||LANG==='zh' ?
       "也做，仓库监控安装是我们的服务之一。\n告诉客服仓库大小和要覆盖的区域（出入口、货架区、装卸区），客服会把监控一起做到报价里。" :
       "Yes, we also install warehouse security cameras.\nTell us your warehouse size and which areas need coverage (entrances, rack aisles, dock), and we’ll include it in the quote."};
     if(has('contact','phone','email','电话','邮箱','联系方式','地址','address')) return {type:'text',text:"Summit 客服 · Customer Service\n📞 951-742-2756\n✉️ sale@summitpalletracking.com\n📍 999 Stimson Ave, City of Industry, CA 91745\n\nYou can also tap “Talk to a live agent” and leave your number — we’ll call you back."};
     if(has('hello','hi','你好','您好','hey')) return {type:'text',text: zh||LANG==='zh' ? "你好！你想了解哪方面？我都能先帮你答：\n• 报价 / 价格\n• 买货架（新货、二手都有）\n• 安装、拆除回收\n• 许可证、服务区域\n直接问我就行，答不上来的我转给真人客服。" : "Hi there! I can help with:\n• Pricing / quotes\n• Buying rack (new or used)\n• Installation, removal & recycling\n• Permits and service areas\nJust ask — and if I can’t answer, I’ll connect you to a live agent."};
-    if(has('service','服务','做什么','what do you do','业务')) return {type:'text',text: zh||LANG==='zh' ? "我们 Summit Industrial Group（2020 年成立）主要做：\n• 货架安装 / 改造 / 扩仓\n• 拆除与回收（可抵价）\n• 新 & 二手货架销售\n• 布局规划 + 许可证文档\n• 仓库监控安装\n服务南加州、休斯敦、芝加哥、亚特兰大和新泽西州，中英双语。你现在最需要哪一项？" : "Summit Industrial Group (since 2020) does:\n• Racking installation & reconfiguration\n• Removal & recycling (with buyback credit)\n• New & used rack sales\n• Layout planning + permit documentation\n• Security camera installation\nServing Southern California, Houston, Chicago, Atlanta, and New Jersey, bilingual EN/中文. Which one do you need?"};
+    if(has('service','服务','做什么','what do you do','业务')) return {type:'text',text: zh||LANG==='zh' ? "我们 Summit Industrial Group（2020 年成立）主要做：\n• 货架安装 / 改造 / 扩仓\n• 拆除与回收（可抵价）\n• 新 & 二手货架销售\n• 布局规划 + 许可证文档\n• 仓库监控安装\n服务南加州，休斯顿做项目（货从加州发、施工队出差），中英西三语。你现在最需要哪一项？" : "Summit Industrial Group (since 2020) does:\n• Racking installation & reconfiguration\n• Removal & recycling (with buyback credit)\n• New & used rack sales\n• Layout planning + permit documentation\n• Security camera installation\nServing Southern California, plus Houston for projects (material ships from California), in English, Chinese, and Spanish. Which one do you need?"};
     return {type:'handoff'};
   }
   function handleUser(text){
@@ -261,6 +261,7 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
   $('sc-composer').addEventListener('submit',function(e){e.preventDefault();var v=$('sc-input').value.trim();if(!v) return;$('sc-input').value='';handleUser(v);});
   setLang(LANG);
 })();
+
 
 
 
