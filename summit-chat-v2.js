@@ -1,4 +1,4 @@
-document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n  <button class=\"sc-launcher\" id=\"sc-launcher\" type=\"button\"><span class=\"sc-avatar\">S</span><span>Chat with Summit</span><span class=\"sc-pulse\"></span></button>\n  <div class=\"sc-chat\" id=\"sc-chat\" role=\"dialog\" aria-label=\"Summit chat assistant\">\n    <div class=\"sc-head\">\n      <div class=\"sc-head-top\">\n        <div class=\"sc-title\"><div class=\"sc-avatar-lg\">S</div><div><h3 id=\"sc-chatTitle\">Summit Assistant</h3><p id=\"sc-chatSub\">Typically replies instantly · AI first, live agent on backup</p></div></div>\n        <button class=\"sc-close\" id=\"sc-close\" type=\"button\" aria-label=\"Close\">×</button>\n      </div>\n      <div class=\"sc-lang\"><button id=\"sc-langEn\" class=\"sc-active\" type=\"button\">English</button><button id=\"sc-langZh\" type=\"button\">中文</button></div>\n    </div>\n    <div class=\"sc-status\"><span>🟢 Online</span><span id=\"sc-modeLabel\">Mode: AI answering</span><span>Contact: sale@summitpalletracking.com</span></div>\n    <div class=\"sc-messages\" id=\"sc-messages\"></div>\n    <div class=\"sc-quick\" id=\"sc-quick\"></div>\n    <form class=\"sc-composer\" id=\"sc-composer\"><input id=\"sc-input\" autocomplete=\"off\" placeholder=\"Type your question…\"><button class=\"sc-send\" type=\"submit\" aria-label=\"Send\">➤</button></form>\n  </div>\n</div>");
+document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n  <button class=\"sc-launcher\" id=\"sc-launcher\" type=\"button\"><span class=\"sc-avatar\">S</span><span>Chat with Summit</span><span class=\"sc-pulse\"></span></button>\n  <div class=\"sc-chat\" id=\"sc-chat\" role=\"dialog\" aria-label=\"Summit chat assistant\">\n    <div class=\"sc-head\">\n      <div class=\"sc-head-top\">\n        <div class=\"sc-title\"><div class=\"sc-avatar-lg\">S</div><div><h3 id=\"sc-chatTitle\">Summit Assistant</h3><p id=\"sc-chatSub\">Typically replies instantly · AI first, live agent on backup</p></div></div>\n        <button class=\"sc-close\" id=\"sc-close\" type=\"button\" aria-label=\"Close\">×</button>\n      </div>\n      <div class=\"sc-lang\"><button id=\"sc-langEn\" class=\"sc-active\" type=\"button\">English</button><button id=\"sc-langZh\" type=\"button\">中文</button></div>\n    </div>\n    <div class=\"sc-status\"><span>🟢 Online</span><span id=\"sc-modeLabel\">Mode: AI answering</span><span>Contact: sale@summitpalletracking.com</span></div>\n    <div style=\"padding:8px 12px 0 12px;\"><button type=\"button\" id=\"sc-liveAlways\" class=\"sc-primary\" style=\"width:100%;cursor:pointer;\">💬 Live Agent · 真人客服</button></div>\n    <div class=\"sc-messages\" id=\"sc-messages\"></div>\n    <div class=\"sc-quick\" id=\"sc-quick\"></div>\n    <form class=\"sc-composer\" id=\"sc-composer\"><input id=\"sc-input\" autocomplete=\"off\" placeholder=\"Type your question…\"><button class=\"sc-send\" type=\"submit\" aria-label=\"Send\">➤</button></form>\n  </div>\n</div>");
 (function(){
   var LANG=(document.documentElement.lang||'en').toLowerCase().indexOf('zh')===0?'zh':'en';
   var handoffStep=0, lead={name:'',phone:'',need:''};
@@ -136,6 +136,13 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     handoffStep=1; $('sc-modeLabel').textContent=T[LANG].modeHuman;
     typing(function(){ addMsg(T[LANG].fallback,'ai'); addMsg(LANG==='zh'?'已切换：接下来由真人客服跟进 👤':'Switched: our team will follow up from here 👤','system'); },700);
   }
+  function goLiveChat(){
+    var w=null;
+    try{ w=window.open('https://tawk.to/chat/6b0e67f0120b2f2d81c2052b/1k8o4c15t','_blank'); }catch(e){}
+    if(w){ try{w.focus();}catch(e){} addMsg(LANG==='zh'?'已经在新窗口帮你打开了真人客服，直接在里面聊就行。':'I opened the live chat in a new window — you can talk to a real person there.','system'); return; }
+    if(openLiveChat()){ return; }
+    addMsg(LANG==='zh'?'真人客服暂时打开失败，请打电话 951-742-2756 或发邮件 sale@summitpalletracking.com，我们马上跟进。':'Live chat could not open — please call 951-742-2756 or email sale@summitpalletracking.com and we will follow up right away.','system');
+  }
   function openLiveChat(){
     try{
       if(window.Tawk_API && typeof Tawk_API.showWidget==='function'){
@@ -160,18 +167,20 @@ document.body.insertAdjacentHTML("beforeend", "<div id=\"summit-chat-widget\">\n
     '<div class="sc-actions"><button type="button" id="sc-liveChat" class="sc-primary">💬 '+(LANG==='zh'?'跟真人客服实时聊':'Chat live with an agent')+'</button><a class="sc-orange" href="'+mail+'">✉️ '+(LANG==='zh'?'邮件发给客服':'Email us')+'</a><a href="tel:+19517422756">📞 Call 951-742-2756</a><button type="button" id="sc-copyLead">📋 '+(LANG==='zh'?'复制信息':'Copy info')+'</button></div></div>';
     addHTML(html);
     var live=$('sc-liveChat');
-    if(live) live.addEventListener('click',function(){ window.open('https://tawk.to/chat/6b0e67f0120b2f2d81c2052b/1k8o4c15t','_blank'); addMsg(LANG==='zh'?'已经在新窗口帮你打开了实时聊天，直接在里面跟真人客服聊就行。':'I’ve opened the live chat in a new window — you can talk to our team right there.','ai'); });
+    if(live) live.addEventListener('click',function(){ goLiveChat(); });
     var b=$('sc-copyLead');
     if(b) b.addEventListener('click',function(){var txt='Name: '+dispName+'\nPhone: '+lead.phone+'\nNeed: '+lead.need+'\n— via Summit website chat';if(navigator.clipboard) navigator.clipboard.writeText(txt);b.textContent=LANG==='zh'?'已复制 ✓':'Copied ✓';});
   }
   function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   $('sc-launcher').addEventListener('click',openChat);
   $('sc-close').addEventListener('click',closeChat);
+  $('sc-liveAlways').addEventListener('click',goLiveChat);
   $('sc-langEn').addEventListener('click',function(){setLang('en');});
   $('sc-langZh').addEventListener('click',function(){setLang('zh');});
   $('sc-composer').addEventListener('submit',function(e){e.preventDefault();var v=$('sc-input').value.trim();if(!v) return;$('sc-input').value='';handleUser(v);});
   setLang(LANG);
 })();
+
 
 
 
