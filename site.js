@@ -23,11 +23,22 @@ document.querySelector('[data-language]')?.addEventListener('click', () => {
 });
 
 const request = document.querySelector('#request');
-request?.addEventListener('submit', event => {
+request?.addEventListener('submit', async event => {
   event.preventDefault();
-  const body = [...new FormData(request)]
-    .map(([label, value]) => label + ': ' + value.trim())
-    .join('\r\n');
+  const data = Object.fromEntries([...new FormData(request)].map(([k,v]) => [k, String(v).trim()]));
+  const key = request.dataset.accessKey?.trim();
+  const status = document.querySelector('#formStatus');
+  if (key) {
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:key, subject:request.dataset.subject, ...data})});
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success) { location.href = request.dataset.success || 'thank-you.html'; return; }
+      throw new Error('submission failed');
+    } catch {
+      if (status) status.textContent = 'Online submission failed, so we opened an email draft instead. Please press Send, or call 951-742-2756.';
+    }
+  }
+  const body = Object.entries(data).map(([label, value]) => label + ': ' + value).join('\r\n');
   location.href = mailto(request.dataset.subject, body);
 });
 
