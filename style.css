@@ -36,3 +36,9 @@ html[lang^=zh] .en{display:none}
 .wedges span{display:inline-block;width:9px;height:24px;transform:skewX(-16deg);background:#1b2a4a}
 .wedges span:nth-child(2){background:#c9a227}
 .footer-brand .brand-name{color:#fff}.footer-brand .brand-name small{color:#e7c766}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:#142438;color:#fff;padding:10px 16px;z-index:10000}.skip-link:focus{left:10px;top:10px}
+:focus-visible{outline:3px solid #c9a227;outline-offset:2px}
+.mobile-cta{display:none}
+@media(max-width:780px){body{padding-bottom:68px}.mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:9997;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.18)}.mobile-cta a{display:flex;align-items:center;justify-content:center;min-height:58px;font-weight:800;background:#142438;color:#fff}.mobile-cta a:last-child{background:#f47b20;color:#142438}#summit-chat-widget .sc-launcher{bottom:76px!important}#summit-chat-widget .sc-chat{bottom:76px!important;max-height:calc(100vh - 92px)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
