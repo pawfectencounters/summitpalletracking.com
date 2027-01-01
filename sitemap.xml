@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://summitpalletracking.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://summitpalletracking.com/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/about.html</loc></url>
   <url><loc>https://summitpalletracking.com/areas.html</loc></url>
@@ -24,7 +24,7 @@
   <url><loc>https://summitpalletracking.com/quote.html</loc></url>
   <url><loc>https://summitpalletracking.com/sell.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://summitpalletracking.com/service-design.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://summitpalletracking.com/service-installation.html</loc></url>
+  <url><loc>https://summitpalletracking.com/service-installation.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/service-permit.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://summitpalletracking.com/service-relocation.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://summitpalletracking.com/service-removal.html</loc></url>
@@ -49,15 +49,15 @@
   <url><loc>https://summitpalletracking.com/zh/inventory.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-installation.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-removal.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://summitpalletracking.com/zh/service-repair.html</loc></url>
+  <url><loc>https://summitpalletracking.com/zh/service-repair.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-permit.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-design.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-relocation.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://summitpalletracking.com/zh/area-city-of-industry.html</loc></url>
-  <url><loc>https://summitpalletracking.com/zh/area-houston.html</loc></url>
+  <url><loc>https://summitpalletracking.com/zh/area-city-of-industry.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/zh/area-houston.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/area-los-angeles.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://summitpalletracking.com/zh/area-ontario.html</loc></url>
-  <url><loc>https://summitpalletracking.com/zh/partners.html</loc></url>
+  <url><loc>https://summitpalletracking.com/zh/area-ontario.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/zh/partners.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://summitpalletracking.com/service-cold-storage.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/service-cold-storage.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/sell.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -65,6 +65,12 @@
   <url><loc>https://summitpalletracking.com/zh/service-buyback-liquidation.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://summitpalletracking.com/case-ai-referral-buyback.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://summitpalletracking.com/zh/case-ai-referral-buyback.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://summitpalletracking.com/system-selective-racking.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/zh/system-selective-racking.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/system-drive-in-racking.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/zh/system-drive-in-racking.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/system-pushback-racking.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://summitpalletracking.com/zh/system-pushback-racking.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
 
 
